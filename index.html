@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HeroDonut Trading</title>
+    <style>
+        :root { --bg: #0b0e11; --card: #1e2329; --green: #02c076; --red: #f84960; --yellow: #f0b90b; --text: #eaecef; }
+        body { font-family: sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+        .header { text-align: center; padding: 10px 0; border-bottom: 1px solid #333; margin-bottom: 20px; }
+        .header h1 { color: var(--yellow); font-size: 1.4rem; margin: 0; }
+        .input-card { background: var(--card); padding: 15px; border-radius: 12px; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #444; background: #2b3139; color: white; box-sizing: border-box; font-size: 1rem; }
+        button { width: 100%; padding: 12px; border-radius: 8px; border: none; background: var(--yellow); color: black; font-weight: bold; font-size: 1rem; }
+        .item-card { background: var(--card); padding: 15px; border-radius: 12px; margin-bottom: 10px; border-left: 5px solid var(--yellow); }
+        .item-header { display: flex; justify-content: space-between; align-items: center; }
+        .price-tag { font-size: 1.2rem; font-weight: bold; }
+        .info-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: #848e9c; margin-top: 5px; }
+        .signal { display: inline-block; padding: 4px 10px; border-radius: 5px; font-weight: bold; font-size: 0.9rem; margin-top: 10px; }
+        .buy { background: rgba(2, 192, 118, 0.2); color: var(--green); }
+        .sell { background: rgba(248, 73, 96, 0.2); color: var(--red); }
+        .hold { background: rgba(240, 185, 11, 0.2); color: var(--yellow); }
+    </style>
+</head>
+<body>
+<div class="header"><h1>HERODONUT EXCHANGE</h1></div>
+<div class="input-card">
+    <input type="text" id="itemName" placeholder="Item Name">
+    <input type="number" id="itemPrice" placeholder="Aktueller Preis">
+    <input type="number" id="avgPrice" placeholder="Ø Preis (Normalwert)">
+    <button onclick="addItem()">TRACKEN</button>
+</div>
+<div id="list"></div>
+<script>
+    function addItem() {
+        const name = document.getElementById('itemName').value;
+        const price = parseFloat(document.getElementById('itemPrice').value);
+        const avg = parseFloat(document.getElementById('avgPrice').value);
+        if(!name || !price || !avg) return alert("Alles ausfüllen!");
+        let sigClass = "hold", sigText = "HOLD";
+        if (price <= avg * 0.9) { sigClass = "buy"; sigText = "BUY SIGNAL"; }
+        else if (price >= avg * 1.1) { sigClass = "sell"; sigText = "SELL SIGNAL"; }
+        const itemHTML = `<div class="item-card"><div class="item-header"><b>${name}</b><span class="price-tag">$${price}</span></div>
+            <div class="info-row"><span>Ø: $${avg}</span><span>${new Date().toLocaleTimeString()}</span></div>
+            <div class="signal ${sigClass}">${sigText}</div></div>`;
+        document.getElementById('list').innerHTML = itemHTML + document.getElementById('list').innerHTML;
+        document.getElementById('itemName').value = ""; document.getElementById('itemPrice').value = "";
+    }
+</script>
+</body>
+</html>
